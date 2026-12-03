@@ -510,7 +510,7 @@ const saveAuto=v=>{auto=v;try{localStorage.setItem('rp_geo',v?'1':'0')}catch(e){
 function lbl(){if(!me){nb.textContent='📍 Cerca de mí';return}nb.textContent=meSrc?'📍 Desde '+meSrc+' ✓':'📍 GPS'+(acc?' ±'+(acc<1000?Math.round(acc)+' m':km(acc/1000)):'')+' ✓'}
 function setMe(p,src,keep){const moved=!me||hv(me,p)>0.15;me=p;meSrc=src;lp.classList.remove('on');nb.classList.add('on');lbl();if(moved){ap();if(!keep)window.scrollTo({top:0})}}
 function stopGeo(){if(wid!=null){try{navigator.geolocation.clearWatch(wid)}catch(e){}wid=null}}
-const SITE='https://rivedi1111.github.io/ruta-a-parcelas/';
+const SITE='https://ric-parcelas.github.io/';
 const UA=navigator.userAgent||'',IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/.test(UA);
 const INAPP=/FBAN|FBAV|Instagram|Line\/|WhatsApp|Claude|wv\)|GSA\//.test(UA)||(IOS&&!/Safari\//.test(UA)&&!/CriOS|FxiOS|EdgiOS/.test(UA));
 function helpHTML(kind){const open=`<p>Abre este link directo en ${IOS?'<b>Safari</b>':'<b>Chrome</b>'}: <a href="${SITE}" target="_blank" rel="noopener">${SITE.replace('https://','')}</a></p>`;
