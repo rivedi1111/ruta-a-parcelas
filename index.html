@@ -9,7 +9,7 @@ h1{font-size:17px;margin:0 0 8px;white-space:nowrap;overflow:hidden;text-overflo
 .ch{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -12px;padding-left:12px;padding-right:12px}.ch::-webkit-scrollbar{display:none}
 .ch button{flex:none;border:1px solid var(--line);background:var(--chip);color:var(--fg);font:inherit;font-size:14px;padding:8px 12px;border-radius:18px;white-space:nowrap}
 .ch button.on{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}
-.fl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sf{margin-bottom:8px}.sf label{display:block;min-width:0;font-size:12px;color:var(--mu)}.sf select{display:block;margin-top:2px}.sf select.on{border-color:var(--g);box-shadow:0 0 0 1px var(--g)}
 select,input{width:100%;min-width:0;font:inherit;font-size:16px;padding:10px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);-webkit-appearance:none;appearance:none}
 select{background-image:linear-gradient(45deg,transparent 50%,var(--mu) 50%),linear-gradient(135deg,var(--mu) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px;text-overflow:ellipsis}
 .ct{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mu);margin-top:6px}.ct button{border:0;background:none;color:var(--g);font:inherit;font-size:13px;padding:2px 0}
@@ -50,8 +50,7 @@ button.sm{background:none;border:0;padding:6px 0;font:inherit;font-size:14px;fon
 #zc{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}#zc button{width:40px;height:40px;border-radius:20px;border:0;background:rgba(255,255,255,.92);color:#111;font-size:20px;font-weight:700}
 #zinfo{margin-top:8px;font-size:14px;min-height:20px}#zinfo b{font-size:16px}#zinfo .b2{margin-top:6px}
 #nb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#lp .hlp{margin-top:8px;padding:12px;border-radius:12px;background:var(--card,#fff);border:1px solid rgba(128,128,128,.35);font-size:14px;line-height:1.4}#lph ol{margin:6px 0 4px 18px;padding:0}#lph li{margin:3px 0}#lph p{margin:6px 0}#lph a{font-weight:600}#lph code{font-size:12px;opacity:.7}</style></head><body><header><div class="in"><h1>Ruta a Parcelas · Zona Ricardo Vergara 26-27</h1>
-<div class="ch" id="ch"></div>
-<div class="ch k" id="ck"></div>
+<div class="fl sf"><label>Supervisor<select id="ch"></select></label><label>Cultivo<select id="ck"></select></label></div>
 <div class="fl"><select id="rz" aria-label="Razón social"></select><input id="q" type="search" placeholder="Buscar parcela…" autocomplete="off" aria-label="Buscar parcela"></div>
 <div class="tb"><button id="nb">📍 Cerca de mí</button><button id="mb">🗺️ Vista general</button></div>
 <div id="lp"><div class="hlp"><b id="lpm">No pude leer la ubicación del teléfono.</b><div id="lph"></div>
@@ -439,17 +438,15 @@ const $=id=>document.getElementById(id),nz=s=>s.toLowerCase().normalize('NFD').r
 const cards=[...document.querySelectorAll('.card')],q=$('q'),rz=$('rz');
 let st={s:-1,c:-1,p:'',q:''};try{Object.assign(st,JSON.parse(localStorage.getItem('rp_f3')||'{}'))}catch(e){}
 function chips(){const c=n=>cards.filter(x=>(n<0||+x.dataset.s==n)&&(st.c<0||+x.dataset.c==st.c)).length,k=n=>cards.filter(x=>(n<0||+x.dataset.c==n)&&(st.s<0||+x.dataset.s==st.s)).length;
-$('ck').innerHTML=`<button data-c="-1">Todo cultivo</button>`+CU.map((n,i)=>`<button data-c="${i}"><i style="background:${CC[i]}"></i>${n} (${k(i)})</button>`).join('');
-$('ck').querySelectorAll('button').forEach(b=>{b.className=+b.dataset.c==st.c?'on':'';b.onclick=()=>{st.c=+b.dataset.c;st.p='';ap()}});
-$('ch').innerHTML=`<button data-s="-1">Todos (${c(-1)})</button>`+SUP.map((n,i)=>`<button data-s="${i}">${esc(n)} (${c(i)})</button>`).join('');
-$('ch').querySelectorAll('button').forEach(b=>{b.className=+b.dataset.s==st.s?'on':'';b.onclick=()=>{st.s=+b.dataset.s;st.p='';ap()}})}
+const ck=$('ck'),ch=$('ch');ck.innerHTML=`<option value="-1">Todos (${k(-1)})</option>`+CU.map((n,i)=>`<option value="${i}">${n} (${k(i)})</option>`).join('');ck.value=st.c;ck.className=st.c>=0?'on':'';
+ch.innerHTML=`<option value="-1">Todos (${c(-1)})</option>`+SUP.map((n,i)=>`<option value="${i}">${esc(n)} (${c(i)})</option>`).join('');ch.value=st.s;ch.className=st.s>=0?'on':''}
 function opts(){const m=new Map();cards.forEach(x=>{if((st.s<0||+x.dataset.s==st.s)&&(st.c<0||+x.dataset.c==st.c))m.set(x.dataset.p,(m.get(x.dataset.p)||0)+1)});
 if(st.p&&!m.has(st.p))st.p='';
 rz.innerHTML=`<option value="">Razón social (${m.size})</option>`+[...m.keys()].sort((a,b)=>nz(a).localeCompare(nz(b))).map(p=>`<option value="${p.replace(/"/g,'&quot;')}">${esc(p)} (${m.get(p)})</option>`).join('');rz.value=st.p}
 function ap(){chips();opts();const v=nz(st.q);let n=0;cards.forEach(x=>{const ok=(st.s<0||+x.dataset.s==st.s)&&(st.c<0||+x.dataset.c==st.c)&&(!st.p||x.dataset.p==st.p)&&(!v||x.dataset.q.includes(v));x.style.display=ok?'':'none';n+=ok});
 $('n').textContent=n+(n==1?' lote':' lotes');$('no').style.display=n?'none':'block';$('cl').style.visibility=(st.s>=0||st.c>=0||st.p||st.q)?'visible':'hidden';
 try{localStorage.setItem('rp_f3',JSON.stringify(st))}catch(e){}}
-q.value=st.q;q.addEventListener('input',()=>{st.q=q.value;ap()});rz.addEventListener('change',()=>{st.p=rz.value;ap()});
+q.value=st.q;q.addEventListener('input',()=>{st.q=q.value;ap()});rz.addEventListener('change',()=>{st.p=rz.value;ap()});$('ch').addEventListener('change',e=>{st.s=+e.target.value;st.p='';ap()});$('ck').addEventListener('change',e=>{st.c=+e.target.value;st.p='';ap()});
 $('cl').addEventListener('click',()=>{st={s:-1,c:-1,p:'',q:''};q.value='';ap()});ap();
 const ov=$('ov');let cur=0;
 function show(i,k){cur=i;const r=R[i],la=r.c[0],lo=r.c[1],kx=111320*Math.cos(la*Math.PI/180),ky=110540;
