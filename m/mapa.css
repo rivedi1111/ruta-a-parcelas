@@ -1,0 +1,37 @@
+/* Mapa de parcelas (se carga al abrir el mapa, ver m/mapa.js) */
+#zm{isolation:isolate;touch-action:none}
+#lm{position:absolute;inset:0;background:#26342a}
+#lm.leaflet-container{font:inherit}
+#lm .leaflet-control-attribution{font-size:10px}
+#lm .leaflet-bar a{width:40px;height:40px;line-height:40px}
+.mt{position:absolute;z-index:900;right:10px;top:10px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.mt button,.mt summary{font:inherit;font-size:14px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:8px 12px;cursor:pointer;list-style:none}
+.mt summary{width:max-content;margin-left:auto}
+.mt summary::-webkit-details-marker{display:none}
+.mt details{text-align:right}
+.mt details>div{text-align:left;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.mt label{display:flex;gap:8px;align-items:center;min-height:36px;font-size:14px}
+.mt input{width:18px;height:18px;padding:0;margin:0;-webkit-appearance:auto;appearance:auto}
+.mk{display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px #0009;color:#fff;font-weight:700;font-size:13px}
+.mk.tc3{background:#fff;border:3px solid #d6001c}
+.mk.yo{background:#1a73e8;border-width:3px;box-shadow:0 0 0 6px #1a73e844,0 1px 5px #0009}
+.lb{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;color:#fff;font-size:13px;font-weight:600;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 4px #000}
+.ic svg{display:block;filter:drop-shadow(0 1px 2px #000a)}
+.tw{color:#fff;font-size:13px;font-weight:600;text-shadow:0 0 3px #000,0 0 4px #000;white-space:nowrap}
+#fi{position:absolute;z-index:1000;left:0;right:0;bottom:0;height:52%;background:var(--card);display:none;flex-direction:column;border-radius:14px 14px 0 0;box-shadow:0 -4px 24px #0008}
+#fi.on{display:flex}
+#fi .fh{display:flex;gap:8px;align-items:flex-start;padding:12px 14px 6px}
+#fi h3{font-size:18px;line-height:1.25;margin:0;flex:1;overflow-wrap:anywhere}
+#fi .fh button{flex:none;border:0;background:var(--line);color:var(--fg);width:38px;height:38px;border-radius:19px;font-size:18px}
+#fi .fc{overflow:auto;padding:0 14px 16px;overscroll-behavior:contain}
+#fi .pr{margin:0 0 8px}
+#fi .f3{display:flex;flex-wrap:wrap;gap:4px 18px;margin:4px 0 8px}
+#fi .f3 a{font-size:14px;color:var(--g);text-decoration:none;padding:8px 0;font-weight:600}
+#fi table{border-collapse:collapse;width:100%;font-size:14px}
+#fi th,#fi td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+#fi th{font-weight:600;width:32%}
+#zm.op .leaflet-bottom{display:none}
+.zmsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:15px;text-align:center;padding:20px}
+@media(min-width:760px){
+#fi{left:auto;right:14px;top:14px;bottom:auto;width:380px;height:auto;max-height:calc(100% - 28px);border-radius:12px;box-shadow:0 4px 24px #0008}
+#zm.op .mt{right:408px}#zm.op .leaflet-bottom{display:block}#zm.op .leaflet-right{right:394px}}
